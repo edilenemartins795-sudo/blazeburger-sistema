@@ -2531,7 +2531,6 @@ function atualizarBarra(){
 }
 
 document.addEventListener('DOMContentLoaded', function(){
-  renderMenu();
   renderCarrinho();
   statusLoja();
   const bc = $('barra-carrinho');
@@ -2542,6 +2541,8 @@ document.addEventListener('DOMContentLoaded', function(){
   if (bf) bf.onclick = fecharFecho;
   const ff = $('fecho-fundo');
   if (ff) ff.onclick = e => { if (e.target === ff) fecharFecho(); };
+  renderMenu();
+  renderOfertas();
 });
 
 </script>
