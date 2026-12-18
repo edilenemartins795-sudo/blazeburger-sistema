@@ -1,0 +1,83 @@
+{
+  "versao": "2.3.0",
+  "atualizado_em": "2026-12-15T13:00:00-03:00",
+  "status_implantacao": "em_andamento",
+  "empresa": {
+    "nome": "Blaze Burger",
+    "nome_anterior": "GK Hamburgueria",
+    "slogan": "Na brasa, do jeito certo",
+    "site": "https://blazeburger.onrender.com",
+    "painel": "https://blazeburger.onrender.com/painel",
+    "repositorio": "https://github.com/edilenemartins795-sudo/blazeburger",
+    "hospedagem": "Render.com Web Service",
+    "whatsapp": "(99) 99129-2858",
+    "instagram": "@blazeburrguer",
+    "instagram_profissional": true,
+    "instagram_vinculado_facebook": false,
+    "modelo_negocio": "Delivery somente (sem ponto físico)",
+    "origem_entrega": "Nova Açailândia II",
+    "endereco_exibido": "Delivery somente — atendemos em toda a cidade",
+    "cidade_atendimento": "Açailândia-MA",
+    "bairros_atendidos": [
+      "Centro", "Cikel", "Vila Getat", "Laranjeiras", "Jardim Brasil", "Boa Vista",
+      "Vila Tancredo", "Jardim Bela Vista", "Jardim América", "Jardim de Alah",
+      "Jardim Glória I", "Jardim Glória II", "Jardim Glória III", "Glória City",
+      "Vila Ipiranga", "Vila Capeloza", "Vila Maranhão", "Vila Bom Jardim",
+      "Colina Park", "Parque da Lagoa", "Vila São Francisco", "Vila Gastão Vieira",
+      "Vila Sarney Filho", "Ouro Verde", "Nova Açailândia I", "Nova Açailândia II",
+      "Loteamento WR", "Barra Azul", "Porto Belo", "Porto Seguro", "Jacu",
+      "Parque das Nações", "Parque Planalto", "Brasil Novo", "Vila Progresso",
+      "Vila Progresso II", "Três Poderes", "Residencial Tropical I",
+      "Residencial Tropical II", "Cidade Jardins", "Jardim Aulídia",
+      "Residencial Parque Jardins", "Vila Flávio Dino", "Vila Ildemar",
+      "Residencial Ana Júlia", "Residencial Valle do Açaí", "Monte Sinai", "Vila Dr. Gilson"
+    ],
+    "publico_alvo": "todos os tipos e faixas etárias",
+    "objetivo_marketing": "reconhecimento de marca em Açailândia-MA",
+    "canais_marketing": ["Instagram", "WhatsApp"],
+    "horario": "Seg, Qua, Qui, Sex, Sab e Dom, 19h as 23h30; terca fechado (America/Sao_Paulo)"
+  },
+  "cardapio_extraido_codigo": {
+    "itens": 29,
+    "categorias": ["Burgers", "Supremos", "Combos", "Acompanhamentos", "Sucos", "Bebidas"],
+    "com_foto_individual": false,
+    "com_ficha_tecnica_custo": false
+  },
+  "departamentos": [
+    {"id": 1, "nome": "Marketing e Branding", "status": "instagram_profissional_sem_facebook", "proxima_acao": "Criar calendário editorial Instagram + WhatsApp para delivery puro"},
+    {"id": 2, "nome": "Tecnologia e Desenvolvimento", "status": "analise_codigo_concluida", "proxima_acao": "Trocar senha do painel e remover fallback no codigo (requer aprovacao)"},
+    {"id": 3, "nome": "Financeiro", "status": "bloqueado_sem_custos_e_taxas", "proxima_acao": "Cadastrar insumos/precos e taxas"},
+    {"id": 4, "nome": "Comercial e Vendas", "status": "aguardando_dados", "proxima_acao": "Conectar iFood via OAuth2 ou receber exportacao do portal"},
+    {"id": 5, "nome": "Compras, Estoque e Engenharia de Cardapio", "status": "pendente_cadastro_insumos", "proxima_acao": "Lista de insumos com fornecedor, preco e unidade"},
+    {"id": 6, "nome": "Operacoes e Logistica", "status": "delivery_puro", "proxima_acao": "Definir raio de entrega, tempo medio e taxa por bairro a partir de Nova Açailândia II"},
+    {"id": 7, "nome": "Atendimento e Sucesso do Cliente", "status": "sistema_existente_ok", "proxima_acao": "Definir rotinas de WhatsApp e pos-venda"},
+    {"id": 8, "nome": "Inteligencia Empresarial e Dados", "status": "base_codigo_consolidada", "proxima_acao": "Cruzar site proprio x iFood apos dados disponiveis"}
+  ],
+  "integracoes": {
+    "site_painel_render": {"status": "existente_no_codigo", "confirmacao_online": "pendente_acesso_http_retornou_503"},
+    "ifood": {"status": "postergado_solicitacao_proprietario", "loja_no_portal": "BLAZEBURGER ativa", "olaclick": "marcado ativo no portal, proprietario nao usa mais"},
+    "instagram_meta": {"status": "profissional_sem_pagina_facebook", "pendencia": "Vincular a uma pagina do Facebook para permitir automacao/API"},
+    "whatsapp_api": {"status": "manual_via_wa_me", "pendencia": "Manter link direto por ora"}
+  },
+  "aprovacoes_pendentes": [
+    {"item": "Criacao do app no Developer Portal do iFood e autorizacao da loja", "responsavel": "proprietario", "status": "aguardando"},
+    {"item": "Troca da senha do painel e remocao da senha padrao do codigo", "responsavel": "proprietario aprova / TI executa", "status": "aguardando"},
+    {"item": "Desativacao da integracao OlaClick no portal", "responsavel": "proprietario", "status": "aguardando"}
+  ],
+  "indicadores": {
+    "faturamento_site_proprio": "calculavel_no_painel",
+    "vendas_ifood": null,
+    "custo_por_produto": null,
+    "margem_contribuicao": null,
+    "lucro": null,
+    "nota": "Sem custos de insumos e taxas do iFood nao ha como afirmar lucro."
+  },
+  "tarefas": [
+    {"id": "T01", "titulo": "Inventario e matriz das 217 skills", "departamento": "8 - Inteligencia", "status": "concluida", "entrega": "gestao/matriz_skills.csv"},
+    {"id": "T02", "titulo": "Base de conhecimento a partir do codigo", "departamento": "8 - Inteligencia", "status": "concluida", "entrega": "gestao/base_conhecimento.md"},
+    {"id": "T03", "titulo": "Runbook OAuth2 iFood + modelo .env seguro", "departamento": "2 - Tecnologia", "status": "postergado", "entrega": "gestao/runbook_ifood.md"},
+    {"id": "T04", "titulo": "Conectar iFood (leitura) e validar com pedido conhecido", "departamento": "2/4/8", "status": "postergado", "dependencia": "Client ID/Secret do app proprio + autorizacao da loja"},
+    {"id": "T05", "titulo": "Cadastrar insumos e fichas tecnicas dos 29 itens", "departamento": "5 - Compras/Estoque", "status": "pendente", "dependencia": "Proprietario informar fornecedores e precos"},
+    {"id": "T06", "titulo": "Higiene de seguranca do painel (senha/env)", "departamento": "2 - Tecnologia", "status": "pendente_aprovacao", "dependencia": "Aprovacao do proprietario"}
+  ]
+}

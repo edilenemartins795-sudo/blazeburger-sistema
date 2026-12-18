@@ -1,0 +1,135 @@
+{
+  "version": "1.0.0",
+  "data_atualizacao": "2026-12-15",
+  "empresa": {
+    "nome": "Blaze Burger",
+    "slogan": "Na brasa, do jeito certo",
+    "url_site": "https://blazeburger.onrender.com",
+    "url_painel": "https://blazeburger.onrender.com/painel",
+    "repositorio": "https://github.com/edilenemartins795-sudo/blazeburger",
+    "servidor_local": "C:/Users/kaikn/Desktop/meu-projeto/blazeburger-main",
+    "hospedagem": "Render.com (plano gratuito)",
+    "whatsapp": "5599991292858",
+    "whatsapp_visivel": "(99) 99129-2858",
+    "instagram": "blazeburrguer",
+    "instagram_url": "https://instagram.com/blazeburrguer",
+    "endereco": "Atendemos em toda a cidade",
+    "horarios_texto": "Seg, Qua, Qui, Sex, Sáb e Dom — 19h às 23h30",
+    "taxa_entrega_site": 0,
+    "pedido_minimo": 0,
+    "prazo_entrega_min": 60,
+    "prazo_retirada_min": 40,
+    "mesas": 10
+  },
+  "cardapio_count": 29,
+  "cardapio_categorias": ["Burgers", "Supremos", "Combos", "Acompanhamentos", "Sucos", "Bebidas"],
+  "estoque_sistema": false,
+  "observacoes_cardapio": "Cardápio editado hardcoded em servidor.js e via painel. Sem fotos dos produtos no site (apenas capa/faixa/logo).",
+  "departamentos": [
+    {
+      "id": 1,
+      "nome": "Marketing e Branding",
+      "status": "pendente_implantacao",
+      "responsavel_autonomo": "Diretor Executivo AI",
+      "tarefas_prioritarias": [
+        "Criar calendário editorial de 30 dias para Instagram blazeburrguer",
+        "Definir pilares de conteúdo (bastidores, produtos, ofertas, avaliações)",
+        "Template de Reels e Stories com identidade visual (cores: fogo #E8562A, amarelo #F2B705, preto #140D07)",
+        "Estratégia de captação local (Imperatriz - MA / região DDD 99)"
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Tecnologia e Desenvolvimento",
+      "status": "implantado_parcial",
+      "responsavel_autonomo": "Diretor Executivo AI",
+      "tarefas_prioritarias": [
+        "Migrar .claude/skills para o repositório e versionar",
+        "Proteger senhaPainel (hoje exposta no código-fonte como fallback)"
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Financeiro",
+      "status": "aguardando_dados",
+      "responsavel_autonomo": "Diretor Executivo AI",
+      "bloqueios": [
+        "Sem exportação iFood ainda",
+        "Sem planilha de custos de insumos",
+        "Sem taxas confirmadas (comissão iFood, taxa cartão, Pix)"
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Comercial e Vendas",
+      "status": "aguardando_dados",
+      "responsavel_autonomo": "Diretor Executivo AI"
+    },
+    {
+      "id": 5,
+      "nome": "Compras, Estoque e Engenharia de Cardápio",
+      "status": "pendente_cadastro_insumos",
+      "responsavel_autonomo": "Diretor Executivo AI"
+    },
+    {
+      "id": 6,
+      "nome": "Operações e Logística",
+      "status": "implantado_via_painel",
+      "responsavel_autonomo": "Diretor Executivo AI"
+    },
+    {
+      "id": 7,
+      "nome": "Atendimento e Sucesso do Cliente",
+      "status": "implantado_via_chat",
+      "responsavel_autonomo": "Diretor Executivo AI"
+    },
+    {
+      "id": 8,
+      "nome": "Inteligência Empresarial e Dados",
+      "status": "aguardando_dados",
+      "responsavel_autonomo": "Diretor Executivo AI"
+    }
+  ],
+  "integracoes": {
+    "ifood": {
+      "possui_loja": true,
+      "status": "loja_ativa_pendente_auto_credenciamento",
+      "creances": {
+        "client_id": null,
+        "client_secret": null,
+        "merchant_id": null,
+        "refresh_token": null,
+        "authorization_code": null
+      },
+      "escopos_solicitados": ["merchant", "order_tracker", "financial"],
+      "acesso_com_senha_pessoal": false,
+      "metodo_autorizado": "OAuth2 Authorization Code Flow (Merchant Authorization via portal.ifood.com.br)",
+      "pendencia": "Proprietário deve autorizar merchant e compartilhar client_id/secret do app próprio cadastrado no Developer Portal",
+      "bloqueio": "Sem credenciais próprias não há conexão direta segura"
+    },
+    "olaclick": {
+      "possui": false,
+      "status": "descontinuado_proprietario_decidiu_nao_usar",
+      "obs": "Aparece ativo no portal iFood mas proprietário informou que não usa mais. Recomenda-se desativar no portal para evitar taxas."
+    },
+    "instagram": {
+      "url_user": "https://www.instagram.com/blazeburrguer/",
+      "usuario_presumido": "blazeburrguer",
+      "status": "pendente_conexao_meta",
+      "obs": "Precisa de conta profissional + página Facebook vinculada para Graph API"
+    },
+    "whatsapp": {
+      "numero": "5599991292858",
+      "status": "manual_via_link_wa.me",
+      "obs": "Hoje cliente clica e abre conversa manual. Sem API oficial (Twilio/Meta Cloud API). Recomendo manter por ora."
+    }
+  },
+  "aprovacoes_obrigatorias_humano": [
+    "Qualquer Pix/pagamento/transferência",
+    "Gasto com anúncios pagos (Meta Ads, Google Ads, iFood Ads)",
+    "Alteração de preços no site ou iFood",
+    "Ativação de promoções públicas",
+    "Compromissos com fornecedores / compras",
+    "Publicação em produção (deploy)"
+  ]
+}
