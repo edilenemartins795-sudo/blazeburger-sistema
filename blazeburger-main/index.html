@@ -121,6 +121,24 @@
   .logo img{width:100%;height:100%;object-fit:cover;border-radius:10px}
   .logo-txt{font-size:1.1rem;font-weight:900;letter-spacing:-.03em;color:#1a0f06}
   .titulo{min-width:0;flex:1}
+  .busca-topo{flex:0 0 auto;display:flex;gap:8px;min-width:210px}
+  .busca-topo input{
+    width:100%;background:var(--carvao);border:1.5px solid var(--borda);border-radius:12px;
+    padding:10px 14px 10px 40px;color:var(--creme);font-size:.86rem;font-family:inherit;
+    position:relative;
+  }
+  .busca-topo::before{
+    content:"🔍";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+    font-size:.85rem;pointer-events:none;opacity:.55;
+  }
+  .busca-topo input::placeholder{color:var(--cinza2);font-size:.78rem}
+  .busca-topo input:focus{outline:none;border-color:var(--amarelo);background:var(--carvao2)}
+  .btn-busca{
+    width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg, var(--amarelo) 0%, var(--amarelo-escuro) 100%);
+    color:var(--marrom);font-size:1.15rem;line-height:1;display:grid;place-items:center;font-weight:800;
+    box-shadow:0 4px 14px rgba(242,183,5,.35);transition:all var(--transicao);
+  }
+  .btn-busca:hover{transform:scale(1.04);box-shadow:0 6px 20px rgba(242,183,5,.45)}
   .titulo h1{
     font-family:'Poppins',sans-serif;font-size:1.05rem;font-weight:900;letter-spacing:-.01em;text-transform:uppercase;line-height:1.15;
     background:linear-gradient(180deg,#fffbf0 0%, var(--amarelo-claro) 60%, var(--amarelo) 100%);
@@ -192,49 +210,106 @@
   .status .pt{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulseDot 1.5s ease-in-out infinite}
   @keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
 
-  /* ================= BANNER HERO ================= */
-  .banner{position:relative;padding:28px 16px 16px;text-align:center;overflow:hidden}
-  .banner::before{
-    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  /* ================= BANNER HERO CINEMATICO ================= */
+  .banner{
+    position:relative;
+    padding:0;
+    min-height:420px;
+    overflow:hidden;
+    border-radius:0 0 24px 24px;
+    box-shadow:0 14px 50px rgba(0,0,0,.55), inset 0 0 0 1px rgba(242,183,5,.1);
+  }
+  .banner-imagem{
+    position:absolute;inset:0;width:100%;height:100%;
+    background:url('/faixa.jpg') center/cover no-repeat;
+    filter:brightness(.62) contrast(1.05);
+    animation:luzHero 7s ease-in-out infinite alternate;
+  }
+  .banner-imagem::after{
+    content:"";position:absolute;inset:0;
     background:
-      radial-gradient(ellipse 150px 100px at 15% 90%, rgba(232,86,42,.25), transparent 65%),
-      radial-gradient(ellipse 150px 100px at 85% 90%, rgba(232,86,42,.25), transparent 65%),
-      radial-gradient(ellipse 300px 180px at 50% -10%, rgba(242,183,5,.12), transparent 60%);
+      linear-gradient(180deg, rgba(13,8,4,.55) 0%, rgba(13,8,4,.35) 45%, transparent 65%, rgba(13,8,4,.8) 100%),
+      radial-gradient(ellipse 110% 70% at 50% -15%, rgba(232,86,42,.22), transparent 55%),
+      radial-gradient(ellipse 90% 60% at 90% 85%, rgba(232,86,42,.18), transparent 55%);
   }
-  .banner-conteudo{position:relative;z-index:1;max-width:600px;margin:0 auto}
+  .banner-conteudo{
+    position:relative;z-index:2;
+    max-width:920px;
+    margin:0 auto;
+    padding:40px 16px 46px;
+    text-align:left;
+  }
   .banner h2{
-    font-family:'Poppins',sans-serif;font-size:clamp(1.4rem,4vw,2rem);font-weight:900;line-height:1.2;
-    text-shadow:0 4px 20px rgba(0,0,0,.5), 0 0 30px rgba(242,183,5,.15);
-    background:linear-gradient(180deg,#fffbf0 0%, var(--creme) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
+    font-family:'Poppins',sans-serif;
+    font-size:clamp(1.7rem,5vw,2.6rem);
+    font-weight:900;
+    line-height:1.12;
+    letter-spacing:-.015em;
+    color:#fffbf0;
+    text-shadow:0 4px 20px rgba(0,0,0,.55), 0 0 30px rgba(242,183,5,.18);
+    max-width:720px;
   }
-  .banner h2 em{
-    background:linear-gradient(90deg, var(--amarelo-claro), var(--amarelo), var(--fogo), var(--amarelo));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    background-size:200% 100%;animation:shimmer 3s linear infinite;
+  .banner p{
+    color:var(--creme);
+    font-size:clamp(.85rem,1.2vw,1.05rem);
+    margin-top:14px;
+    line-height:1.6;
+    max-width:520px;
+    font-weight:500;
+    opacity:.95;
   }
-  @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  .banner p{color:var(--cinza);font-size:.85rem;margin-top:10px;line-height:1.5;max-width:400px;margin-left:auto;margin-right:auto}
   .banner .linha-fogo{
-    width:80px;height:4px;margin:16px auto 0;border-radius:99px;
+    width:70px;height:4px;margin:20px 0;border-radius:99px;
     background:linear-gradient(90deg, var(--amarelo-claro), var(--amarelo), var(--fogo), var(--amarelo), var(--amarelo-claro));
     background-size:200% 100%;animation:shimmer 2.5s linear infinite;
     box-shadow:0 0 20px rgba(232,86,42,.5), 0 0 40px rgba(242,183,5,.2);
   }
-  .banner-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-  .badge{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(242,183,5,.12);border:1px solid rgba(242,183,5,.3);
-    color:var(--amarelo);font-size:.65rem;font-weight:700;letter-spacing:.03em;
-    text-transform:uppercase;padding:7px 14px;border-radius:999px;
-    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    transition:all var(--transicao);
+  .banner-botoes{
+    display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;
   }
-  .badge:hover{background:rgba(242,183,5,.2);border-color:var(--amarelo);transform:translateY(-1px)}
-  .badge::before{font-size:.75rem}
-  .badge-gratis::before{content:"🚚"}
-  .badge-pix::before{content:"⚡"}
-  .badge-tempo::before{content:"⏱️"}
+  .btn-hero{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:16px 26px;border-radius:14px;font-family:'Poppins',sans-serif;
+    font-weight:900;font-size:1rem;letter-spacing:.01em;position:relative;overflow:hidden;
+    border:none;cursor:pointer;transition:all var(--transicao);box-shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  .btn-hero::before{
+    content:"";position:absolute;inset:-10px -10px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+    transform:translateX(-100%);animation:shimmerHero 3s linear infinite;
+  }
+  .btn-pedir{
+    background:linear-gradient(135deg, var(--amarelo) 0%, var(--amarelo-escuro) 100%);
+    color:var(--marrom);
+    box-shadow:0 6px 22px rgba(242,183,5,.4), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn-pedir:hover{
+    box-shadow:0 9px 28px rgba(242,183,5,.55), inset 0 1px 0 rgba(255,255,255,.3);
+    transform:translateY(-2px) scale(1.02);
+  }
+  .btn-zap{
+    background:linear-gradient(135deg, var(--verde) 0%, #1e8a4a 100%);
+    color:#fff;
+    box-shadow:0 6px 22px rgba(37,165,90,.45), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .btn-zap:hover{
+    box-shadow:0 9px 28px rgba(37,165,90,.55), inset 0 1px 0 rgba(255,255,255,.3);
+    transform:translateY(-2px) scale(1.02);
+  }
+  .btn-zap svg{fill:currentColor;width:20px;height:20px;flex:0 0 auto}
+  .btn-hero:active{transform:scale(.97)}
+  @keyframes shimmerHero{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+  @keyframes luzHero{0%{opacity:1;filter:brightness(.62) contrast(1.05)}100%{opacity:1;filter:brightness(.68) contrast(1.12)}}
+
+  /* ================= ESTRUTURA DE IMAGENS PARA FOTOS REAIS =================
+     As imagens de cada produto apontam para /capa.jpg ou /faixa.jpg (placeholders).
+     Para substituir por fotos reais, basta trocar o campo "imagem" de cada item
+     no servidor.js (ou na variavel CARDAPIO do Render) pela URL da foto real,
+     colocando os arquivos na pasta raiz do servidor (ex.: /burger-classe.jpg).
+     Nao associe uma foto aleatoria a um produto diferente.
+  ============================================================================ */
+  .item-imagem img{object-fit:cover;object-position:center}
+  .item-imagem img{transition:transform .3s ease}
 
   /* divisor com brasão no centro */
   .divisor{
@@ -892,6 +967,10 @@
     <h1 id="t-nome">Blaze Burger</h1>
     <p id="t-slogan">Na brasa, do jeito certo</p>
   </div>
+  <div class="busca-topo">
+    <input type="text" id="busca" placeholder="Buscar hambúrguer..." autocomplete="off">
+    <button class="btn-busca" id="btn-busca" title="Buscar">🔍</button>
+  </div>
   <button class="aviso-pedido" id="aviso-pedido-topo">
     <span class="ap-icone" id="ap-icone">📥</span>
     <span class="ap-txt" id="ap-txt">Pedido recebido</span>
@@ -917,16 +996,16 @@
   <span>🛵 <b>Entrega grátis</b></span>
 </div>
 
-<!-- ================= BANNER HERO ================= -->
+<!-- ================= BANNER HERO CINEMATICO ================= -->
 <div class="banner">
+  <div class="banner-imagem"></div>
   <div class="banner-conteudo">
-    <h2>Peça em <em>3 passos</em> e receba em casa</h2>
-    <p>Monte seu pedido, informe o endereço e escolha o pagamento. Cai direto na nossa chapa. 🔥</p>
+    <h2>O sabor que incendeia <em>a sua fome</em>!</h2>
+    <p>Hambúrgueres artesanais na brasa, entregues quentinhos na sua porta. Escolha seu favorito e peça agora mesmo.</p>
     <div class="linha-fogo"></div>
-    <div class="banner-badges">
-      <span class="badge badge-gratis">Entrega Grátis</span>
-      <span class="badge badge-pix">Pix na Entrega</span>
-      <span class="badge badge-tempo">Pronto em ~45min</span>
+    <div class="banner-botoes">
+      <a class="btn-hero btn-pedir" id="btn-hero-pedir" href="#">Pedir agora <span style="font-size:1.1em">▸</span></a>
+      <a class="btn-hero btn-zap" href="#" target="_blank" rel="noopener"><span>💬</span> WhatsApp</a>
     </div>
   </div>
 </div>
@@ -974,6 +1053,12 @@
 </div>
 
 <div class="divisor"><span class="brasa"></span></div>
+
+<!-- ============ OFERTAS EM DESTAQUE ============ -->
+<section class="ofertas-destaque">
+  <div class="sec-cab"><h3>Ofertas em Destaque</h3><span class="ver-todos">Ver todas →</span></div>
+  <div class="ofertas-grid" id="ofertas-grid"></div>
+</section>
 
 <!-- ================= RODAPÉ ================= -->
 <footer>
@@ -1391,6 +1476,128 @@ function renderMenu(){
     if (alvo) window.scrollTo({top: alvo.offsetTop - 90, behavior:'smooth'});
   });
 }
+
+/* ============================= OFERTAS EM DESTAQUE ============================= */
+function renderOfertas(){
+  const ofertas = CARDAPIO.filter(item => item.tag && (item.tag === 'Oferta' || item.tag === 'Novo' || item.tag === 'Destaque'));
+  const grid = $('ofertas-grid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+  if (ofertas.length === 0){
+    grid.innerHTML = '<div class="ver-todos" style="grid-column:1/-1;text-align:center;padding:20px;">Nenhuma oferta encontrada</div>';
+    return;
+  }
+
+  ofertas.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'item';
+    if (item.tag === 'Oferta') card.classList.add('oferta');
+    if (item.tag === 'Novo') card.classList.add('novo');
+    if (item.tag === 'Destaque') card.classList.add('destaque');
+
+    card.innerHTML = `
+      <div class="item-imagem">
+        ${item.imagem ? `<img src="${item.imagem}" alt="${item.nome}" loading="lazy">` : `<span class="icon">${iconeCategoria(item.cat)}</span>`}
+      </div>
+      <div class="item-info">
+        <h4 class="item-nome">${item.nome}</h4>
+        <div class="preco">
+          ${item.precoAntigo && Number(item.precoAntigo) > Number(item.preco)
+            ? `<span class="preco-antigo">${R$(item.precoAntigo)}</span> ${R$(item.preco)}`
+            : R$(item.preco)}
+        </div>
+        ${item.tag ? `<span class="tag tag-${item.tag.toLowerCase()}">${item.tag}</span>` : ''}
+        <button class="btn-add" data-add="${item.nome}" title="Adicionar ${item.nome}" aria-label="Adicionar ${item.nome}">+</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // adicionar evento de clique em todas as tags de oferta
+  grid.querySelectorAll('.tag').forEach(tag => {
+    tag.style.cursor = 'pointer';
+    tag.style.fontWeight = '700';
+    tag.style.padding = '3px 8px';
+    tag.style.borderRadius = '4px';
+    tag.style.marginTop = '8px';
+    tag.style.display = 'inline-block';
+    tag.style.background = 'rgba(242,183,5,.15)';
+    tag.style.border = '1px solid rgba(242,183,5,.3)';
+  });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  renderMenu();
+  renderOfertas();
+  renderCarrinho();
+  statusLoja();
+});
+
+/* ============================= BUSCA DE PRODUTOS ============================= */
+function filtrarCardapio(termo){
+  if (!termo) return CARDAPIO;
+  const busca = termo.toLowerCase().trim();
+  return CARDAPIO.filter(item =>
+    item.nome.toLowerCase().includes(busca) || item.desc.toLowerCase().includes(busca)
+  );
+}
+
+function renderMenuFiltrado(termo){
+  const filtrados = filtrarCardapio(termo);
+  const cats = [...new Set(filtrados.map(i => i.cat))];
+  const ICONES = {
+    'Burgers':'🍔','Supremos':'👑','Combos':'🔥',
+    'Acompanhamentos':'🍟','Sucos':'🥤','Bebidas':'🧊'
+  };
+  $('cats').innerHTML = cats.map(c =>
+    `<button class="cat">${esc(c)}</button>`).join('');
+  $('menu').innerHTML = cats.map(c => {
+    const itens = filtrados.filter(i => i.cat === c).map(i => `
+      <div class="item${i.cat==='Combos'?' combo':''}" data-nome="${esc(i.nome)}">
+        <div class="item-imagem">
+          ${i.imagem ? `<img src="${esc(i.imagem)}" alt="${esc(i.nome)}" loading="lazy">` : `<span style="font-size:2.2rem">${esc(iconeCategoria(c))}</span>`}
+        </div>
+        <div class="item-info">
+          <h4>${esc(i.nome)}${i.tag?`<span class="tag tag-${i.tag==='Oferta'?'oferta':i.tag==='Novo'?'destaque'}">${esc(i.tag)}</span>`:''}</h4>
+          <p>${esc(i.desc)}</p>
+          <div class="preco">
+            ${i.precoAntigo && Number(i.precoAntigo) > Number(i.preco)
+              ? `<span class="preco-antigo">${R$(i.precoAntigo)}</span> ${R$(i.preco)}`
+              : R$(i.preco)}
+          </div>
+        </div>
+        <button class="btn-add" data-add="${esc(i.nome)}" title="Adicionar ao carrinho" aria-label="Adicionar ${esc(i.nome)}">+</button>
+      </div>`).join('');
+    return `<section class="grupo" id="g-${esc(c).replace(/\s/g,'-')}">
+      <h3><span class="ico">${ICONES[c] || '🍽️'}</span> ${esc(c)}</h3>${itens}</section>`;
+  }).join('');
+  document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+    const p = CARDAPIO.find(i => i.nome === b.dataset.add);
+    if (!p){ toast('Item não encontrado', true); return; }
+    if (Array.isArray(p.grupos) && p.grupos.length){
+      try { abrirProduto(p); }
+      catch(err){ console.error('falha ao abrir produto:', err); addItem(p.nome); }
+    } else {
+      addItem(p.nome);
+    }
+  });
+}
+
+$('busca').addEventListener('input', function(){
+  const termo = this.value.trim();
+  if (termo.length === 0){
+    renderMenu();
+    return;
+  }
+  renderMenuFiltrado(termo);
+});
+$('btn-busca').addEventListener('click', function(){
+  const termo = $('busca').value.trim();
+  if (termo.length === 0){ renderMenu(); return; }
+  renderMenuFiltrado(termo);
+  $('busca').blur();
+});
 
 /* --------------------------- CARRINHO --------------------------- */
 /* --- monta a descricao legivel dos complementos escolhidos --- */
@@ -2324,6 +2531,10 @@ function atualizarBarra(){
 }
 
 document.addEventListener('DOMContentLoaded', function(){
+  renderMenu();
+  renderOfertas();
+  renderCarrinho();
+  statusLoja();
   const bc = $('barra-carrinho');
   if (bc) bc.onclick = abrirFecho;
   const bcon = $('btn-concluir');
